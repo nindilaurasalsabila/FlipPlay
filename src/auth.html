@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FlipPlay</title>
+    <link rel="stylesheet" href="./output.css">
+</head>
+<body class="min-h-screen bg-[#0b0f19] text-white flex items-center justify-center p-6">
+
+    <div class="w-full max-w-md bg-[#111827] border border-slate-800 rounded-3xl p-8 shadow-2xl">
+
+        <a href="./index.html" class="text-indigo-400 text-sm">← Kembali ke FlipPlay</a>
+
+        <h1 class="text-3xl font-black mt-6 mb-2">Selamat Datang!</h1>
+        <p class="text-slate-400 mb-8">Masuk atau buat akun FlipPlay kamu.</p>
+
+        <div class="flex gap-3 mb-6">
+            <button id="loginTab" class="flex-1 bg-indigo-600 p-3 rounded-xl">Login</button>
+            <button id="registerTab" class="flex-1 bg-slate-800 p-3 rounded-xl">Register</button>
+        </div>
+
+        <form id="loginForm" class="space-y-4">
+            <input id="loginEmail" type="email" placeholder="Email"
+                class="w-full p-4 rounded-xl bg-slate-900 border border-slate-700" required>
+
+            <input id="loginPassword" type="password" placeholder="Password"
+                class="w-full p-4 rounded-xl bg-slate-900 border border-slate-700" required>
+
+            <button class="w-full bg-indigo-600 hover:bg-indigo-500 p-4 rounded-xl font-bold">
+                Masuk
+            </button>
+        </form>
+
+        <form id="registerForm" class="space-y-4 hidden">
+            <input id="registerName" type="text" placeholder="Nama lengkap"
+                class="w-full p-4 rounded-xl bg-slate-900 border border-slate-700" required>
+
+            <input id="registerEmail" type="email" placeholder="Email"
+                class="w-full p-4 rounded-xl bg-slate-900 border border-slate-700" required>
+
+            <input id="registerPassword" type="password" placeholder="Password minimal 8 karakter"
+                minlength="8"
+                class="w-full p-4 rounded-xl bg-slate-900 border border-slate-700" required>
+
+            <button class="w-full bg-violet-600 hover:bg-violet-500 p-4 rounded-xl font-bold">
+                Daftar
+            </button>
+        </form>
+
+        <p id="message" class="mt-5 text-sm text-center"></p>
+        <p id="loading" class="hidden mt-3 text-center text-indigo-400">Memproses...</p>
+
+    </div>
+
+<script src="./js/config.js"></script>
+<script src="./js/auth.js"></script>
+</body>
+</html>

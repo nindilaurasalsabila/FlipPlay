@@ -1,0 +1,468 @@
+﻿
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Studio - FlipPlay</title>
+
+    <link rel="stylesheet" href="./output.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #080b14;
+            color: #f8fafc;
+            font-family: Arial, sans-serif;
+        }
+
+        .studio {
+            width: min(100% - 40px, 1050px);
+            margin: 0 auto;
+            padding: 36px 0 70px;
+        }
+
+        .back-link {
+            color: #a78bfa;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        .studio-header {
+            margin: 38px 0 30px;
+        }
+
+        .eyebrow {
+            color: #a78bfa;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .studio-header h1 {
+            margin: 9px 0;
+            font-size: clamp(26px, 4vw, 34px);
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .studio-header p:last-child {
+            color: #94a3b8;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .panel {
+            background: #111827;
+            border: 1px solid #263247;
+            border-radius: 16px;
+            padding: 26px;
+            margin-bottom: 38px;
+        }
+
+        .panel-heading {
+            margin: 0 0 22px;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .field {
+            min-width: 0;
+            margin-bottom: 18px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .field input,
+        .field textarea,
+        .field select {
+            width: 100%;
+            min-width: 0;
+            padding: 12px 14px;
+            color: white;
+            background: #0b1220;
+            border: 1px solid #334155;
+            border-radius: 9px;
+            outline: none;
+            font: inherit;
+            font-size: 13px;
+        }
+
+        .field input:focus,
+        .field textarea:focus,
+        .field select:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, .13);
+        }
+
+        .field select {
+            cursor: pointer;
+        }
+
+        .field select option {
+            background: #111827;
+            color: white;
+        }
+
+        .field textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .field input[type="file"] {
+            font-size: 12px;
+        }
+
+        .primary-button,
+        .cancel-button {
+            border: 0;
+            border-radius: 9px;
+            padding: 11px 20px;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .primary-button {
+            background: #7c3aed;
+        }
+
+        .primary-button:hover {
+            background: #6d28d9;
+        }
+
+        .primary-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .cancel-button {
+            background: #475569;
+            margin-left: 8px;
+        }
+
+        #message {
+            margin: 14px 0 0;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 750;
+        }
+
+        #mediaList {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .media-card {
+            min-width: 0;
+            overflow: hidden;
+            background: #111827;
+            border: 1px solid #263247;
+            border-radius: 13px;
+        }
+
+        .media-poster {
+            width: 100%;
+            height: 210px;
+            display: block;
+            object-fit: contain;
+            background: #080b14;
+        }
+
+        .media-poster-placeholder {
+            height: 210px;
+            display: grid;
+            place-items: center;
+            background: #0b1220;
+            color: #64748b;
+            font-size: 34px;
+        }
+
+        .media-card-body {
+            padding: 16px;
+        }
+
+        .media-card h3 {
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.5;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .media-meta {
+            margin: 7px 0 0;
+            color: #a78bfa;
+            font-size: 11px;
+        }
+
+        .media-description {
+            min-height: 38px;
+            margin: 12px 0 15px;
+            color: #94a3b8;
+            font-size: 12px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .media-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .media-actions button {
+            flex: 1;
+            padding: 9px;
+            border: 0;
+            border-radius: 7px;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .edit-button {
+            background: #2563eb;
+        }
+
+        .delete-button {
+            background: #dc2626;
+        }
+
+        .empty-message {
+            grid-column: 1 / -1;
+            padding: 25px;
+            color: #94a3b8;
+            background: #111827;
+            border: 1px solid #263247;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media (max-width: 800px) {
+            #mediaList {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 560px) {
+            .studio {
+                width: min(100% - 28px, 1050px);
+                padding-top: 24px;
+            }
+
+            .studio-header {
+                margin-top: 30px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            #mediaList {
+                grid-template-columns: 1fr;
+            }
+
+            .media-poster,
+            .media-poster-placeholder {
+                height: 240px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="studio">
+
+        <a href="./index.html" class="back-link">
+            ← Kembali ke FlipPlay
+        </a>
+
+        <header class="studio-header">
+            <p class="eyebrow">FlipPlay Dashboard</p>
+
+            <h1>Creator Studio</h1>
+
+            <p>
+                Kelola dan tambahkan konten hiburan FlipPlay.
+            </p>
+        </header>
+
+        <!-- FORM TAMBAH KONTEN -->
+        <section class="panel">
+
+            <h2 class="panel-heading">
+                Tambah Konten Baru
+            </h2>
+
+            <form id="creatorForm">
+
+                <div class="form-grid">
+
+                    <!-- JUDUL -->
+                    <div class="field full">
+                        <label for="title">Judul Konten</label>
+
+                        <input
+                            id="title"
+                            type="text"
+                            placeholder="Masukkan judul konten"
+                            required
+                        >
+                    </div>
+
+                    <!-- JENIS KONTEN -->
+                    <div class="field">
+                        <label for="type">Jenis Konten</label>
+
+                        <select id="type" required>
+                            <option value="" disabled selected>
+                                Pilih jenis konten
+                            </option>
+
+                            <option value="Film">Film</option>
+                            <option value="Series">Series</option>
+                            <option value="Anime">Anime</option>
+                            <option value="Drama">Drama</option>
+                            <option value="Manga">Manga</option>
+                            <option value="Light Novel">Light Novel</option>
+                        </select>
+                    </div>
+
+                    <!-- GENRE -->
+                    <div class="field">
+                        <label for="genre">Genre</label>
+
+                        <select id="genre" required>
+                            <option value="" disabled selected>
+                                Pilih genre
+                            </option>
+
+                            <option value="Action">Action</option>
+                            <option value="Adventure">Adventure</option>
+                            <option value="Animation">Animation</option>
+                            <option value="Comedy">Comedy</option>
+                            <option value="Crime">Crime</option>
+                            <option value="Drama">Drama</option>
+                            <option value="Fantasy">Fantasy</option>
+                            <option value="Horror">Horror</option>
+                            <option value="Mystery">Mystery</option>
+                            <option value="Romance">Romance</option>
+                            <option value="Sci-Fi">Sci-Fi</option>
+                            <option value="Slice of Life">Slice of Life</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Thriller">Thriller</option>
+                        </select>
+                    </div>
+
+                    <!-- DESKRIPSI -->
+                    <div class="field full">
+                        <label for="description">Deskripsi</label>
+
+                        <textarea
+                            id="description"
+                            rows="4"
+                            placeholder="Tuliskan deskripsi konten..."
+                        ></textarea>
+                    </div>
+
+                    <!-- POSTER -->
+                    <div class="field full">
+                        <label for="poster">Poster Konten</label>
+
+                        <input
+                            id="poster"
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                        >
+                    </div>
+
+                </div>
+
+                <button
+                    id="submitButton"
+                    type="submit"
+                    class="primary-button"
+                >
+                    Upload Konten
+                </button>
+
+                <p id="message" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+        <!-- DAFTAR KONTEN -->
+        <section>
+
+            <div class="section-heading">
+                <h2>Konten Saya</h2>
+            </div>
+
+            <div id="mediaList">
+                <p class="empty-message">
+                    Memuat konten...
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/creator.js"></script>
+
+</body>
+</html>
